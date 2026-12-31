@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawPath: Free Dog and Cat Care Quiz</title>
+<meta name="description" content="Answer 6 quick questions and get a free care guide for your dog or cat.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12343b;--teal:#0f6e6e;--mint:#e8f4f1;--coral:#d9480f;--sun:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--mint)}
+header{background:var(--ink);color:#fff;text-align:center;padding:44px 18px 76px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 8px}
+header p{margin:0;color:#cfe8e3}
+.brand{color:var(--sun);font-weight:800;margin-bottom:12px}
+main{max-width:760px;margin:-44px auto 0;padding:0 14px}
+.bar{position:sticky;top:0;background:#cfe3df;height:10px;border-radius:9px;z-index:2}
+.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:9px;transition:width .3s}
+fieldset,#result,.info{border:0;margin:18px 0;padding:22px;background:#fff;border-radius:18px;box-shadow:0 6px 24px #12343b14;min-width:0}
+legend{float:left;width:100%;font:700 1.25rem Fraunces,Georgia,serif;margin-bottom:14px}
+.opts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:flex;gap:10px;align-items:center;padding:14px;border:2px solid #d5e6e2;border-radius:12px;cursor:pointer;font-weight:600}
+label:has(:checked){border-color:var(--teal);background:var(--mint)}
+input{accent-color:var(--teal);width:19px;height:19px;flex:none}
+button{width:100%;padding:17px;border:0;border-radius:40px;background:var(--coral);color:#fff;font:800 1.1rem "Nunito Sans",sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+textarea{clear:both;width:100%;padding:12px;font:inherit;border:2px solid #d5e6e2;border-radius:12px}
+#aitext{white-space:pre-wrap}
+#result{border-top:6px solid var(--teal)}
+.warn{background:#fff4d6;padding:12px 16px;border-radius:10px}
+.ad{display:flex;justify-content:center;flex-wrap:wrap;margin:20px 0;max-width:100%;overflow:hidden}
+.ad:empty::before{content:"Advertisement space";display:block;width:100%;padding:30px;text-align:center;border:2px dashed #9bbfb8;border-radius:12px;color:#557a76;font-size:.85rem}
+footer{text-align:center;padding:24px 16px;font-size:.9rem;max-width:760px;margin:auto}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">🐾 PawPath</div>
+<h1>What does your pet need right now?</h1>
+<p>Answer 6 quick questions for a free dog or cat care guide.</p>
+</header>
+<main>
+
+<div class="ad"><!-- AD 1 --></div>
+<div class="bar"><i id="prog"></i></div>
+<form id="quiz">
+<div id="q1"></div>
+<div class="ad"><!-- AD 2 --></div>
+<div id="q2"></div>
+<div class="ad"><!-- AD 3 --></div>
+<div id="q3"></div>
+<div class="ad"><!-- AD 4 --></div>
+<fieldset><legend>Tell us about your pet’s problem (optional)</legend><textarea name="problem" maxlength="500" rows="4" placeholder="Example: My dog keeps scratching his ears."></textarea></fieldset>
+<button>Show my care guide</button>
+</form>
+<div class="ad"><!-- AD 5 --></div>
+<section id="result" hidden tabindex="-1"></section>
+<div class="ad"><!-- AD 6 --></div>
+<section class="info">
+<h2>Keep these away from pets</h2>
+<p><b>Dogs:</b> chocolate, grapes, raisins, onions and xylitol (a sweetener).</p>
+<p><b>Cats:</b> onions, garlic and lilies.</p>
+<p>If your pet may have eaten something toxic, call a vet or ASPCA Animal Poison Control at (888) 426-4435 right away. A fee may apply.</p>
+</section>
+<div class="ad"><!-- AD 7 --></div>
+</main>
+<div class="ad"><!-- AD 8 --></div>
+<footer>
+<p>PawPath gives general information and is not a substitute for advice from a veterinarian.</p>
+<details><summary>Privacy policy</summary><p>Your quiz answers and any description you type are sent to Google’s Gemini AI (through Netlify) to write your advice, and Google may use them to improve its products. Do not enter personal information. This site shows third-party ads; ad partners such as Adsterra may use cookies or collect device and IP information.</p></details>
+</footer>
+
+<script>
+const Q=[
+["pet","Which pet do you have?",["🐶 Dog","🐱 Cat"]],
+["age","How old is your pet?",["Under 1 year","1 to 6 years","7 to 10 years","11 years or older"]],
+["body","How is your pet’s body shape?",["Too thin","Just right","A bit heavy","Not sure"]],
+["active","How active is your pet?",["Very active","Moderately active","Mostly resting","It changed recently"]],
+["home","Where does your pet spend time?",["Indoors only","Mostly indoors","Mostly outdoors","Half and half"]],
+["goal","What do you want help with most?",["Food","Training","Grooming","Health"]]];
+Q.forEach(([n,t,o],i)=>{document.getElementById("q"+(Math.floor(i/2)+1)).insertAdjacentHTML("beforeend",
+`<fieldset><legend>${i+1}. ${t}</legend><div class="opts">${o.map((x,j)=>`<label><input type="radio" name="${n}" value="${j}" required>${x}</label>`).join("")}</div></fieldset>`)});
+
+const AGE={dog:[
+"Puppies need puppy food in 3 to 4 small meals a day. Ask your vet about vaccines (they start around 6 to 8 weeks), deworming and safe socializing.",
+"Plan a yearly vet checkup, daily walks and play, and measured meals.",
+"Your dog is entering the senior years. Ask about checkups twice a year, joint care and dental health.",
+"See the vet at least twice a year. Use soft bedding, gentle walks and watch for changes in thirst, appetite or movement."],
+cat:[
+"Kittens need kitten food in several small meals. Ask your vet about vaccines (they start around 6 to 8 weeks), deworming and spay or neuter timing.",
+"Plan a yearly vet checkup, daily play and measured meals.",
+"Your cat is mature. Ask your vet about dental, weight and kidney checks.",
+"See the vet at least twice a year. Watch for changes in thirst, weight, appetite or litter box habits."]};
+const BODY=["Ask your vet to check why your pet is thin before adding much more food.","Great. Keep measuring meals and check weight monthly.","Measure every meal, keep treats under 10% of daily calories and ask your vet for a weight plan. Do not crash diet your pet, especially a cat.","You should be able to feel the ribs easily without seeing them sharply. Your vet can confirm."];
+const ACT=["Keep exercise regular and always offer fresh water.","Aim for some play every day and add puzzle toys for variety.","Try short, gentle play sessions. A vet should check for pain or illness if resting is unusual.","A sudden change in activity can signal pain or illness. Book a vet visit soon."];
+const HOME=["Indoor pets need toys and climbing or sniffing games to avoid boredom.","Keep ID tags and microchip details current.","Provide shade, shelter and water, and ask your vet about flea, tick and heartworm protection.","Keep ID up to date and check for fleas and ticks often."];
+const GOAL={dog:[
+"Choose a food labeled “complete and balanced” for your dog’s life stage. Follow the pack guide and adjust with your vet.",
+"Train in 5 to 10 minute sessions. Reward good behavior and never punish. Start with sit, stay and come.",
+"Brush several times a week, trim nails, check ears and brush teeth daily with dog toothpaste.",
+"Track appetite, water, stool and energy. Stay current on vaccines and parasite prevention."],
+cat:[
+"Choose a food labeled “complete and balanced” for your cat’s life stage. Wet food helps with water intake.",
+"Use treats and praise. Offer a scratching post and one litter box per cat plus one extra, scooped daily.",
+"Brush weekly, or daily for long hair. Trim claws and brush teeth with cat toothpaste.",
+"A cat that stops eating for a day, or strains to pee, needs a vet urgently."]};
+
+const AI_URL="/.netlify/functions/ai";
+async function askAI(a){
+const box=document.getElementById("aitext");
+if(!AI_URL){document.getElementById("ai").remove();return}
+const answers=Q.map(([n,t,o])=>t+" "+o[a[n]]).join("; ")+"; Problem: "+(a.problem||"none");
+try{const res=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers})});
+const d=await res.json();if(!d.text)throw 0;box.textContent=d.text}
+catch(e){box.textContent="Personal advice is not available right now. Your general guide is below."}}
+const f=document.getElementById("quiz"),r=document.getElementById("result");
+f.addEventListener("change",()=>{document.getElementById("prog").style.width=Q.filter(q=>new FormData(f).has(q[0])).length/Q.length*100+"%"});
+f.addEventListener("submit",e=>{e.preventDefault();
+const a=Object.fromEntries(new FormData(f)),p=a.pet==="0"?"dog":"cat",g=Q[5][2][a.goal];
+r.innerHTML=`<h2>Your ${p} care guide</h2>
+<div id="ai"><h3>Advice for your pet</h3><p id="aitext" aria-live="polite">Writing your advice…</p></div>
+<h3>For this age</h3><p>${AGE[p][a.age]}</p>
+<h3>Your focus: ${g.toLowerCase()}</h3><p>${GOAL[p][a.goal]}</p>
+<h3>Weight</h3><p>${BODY[a.body]}</p>
+<h3>Activity and home</h3><p>${ACT[a.active]} ${HOME[a.home]}</p>
+<p class="warn">Trouble breathing, collapse, seizures or repeated vomiting are emergencies. Go to a vet now.</p>
+<button type="button" id="again">Take the quiz again</button>`;
+r.hidden=false;r.focus({preventScroll:true});r.scrollIntoView({behavior:"smooth"});
+askAI(a);
+document.getElementById("again").onclick=()=>{f.reset();r.hidden=true;document.getElementById("prog").style.width="0";scrollTo({top:0,behavior:"smooth"})}});
+</script>
+</body>
+</html>

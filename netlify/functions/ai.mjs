@@ -1,5 +1,5 @@
 // Netlify Function. Put your key in Netlify environment variables as GEMINI_API_KEY.
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("OK");

@@ -5,57 +5,75 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PawPath: Free Dog and Cat Care Quiz</title>
 <meta name="description" content="Answer 6 quick questions and get a free care guide for your dog or cat.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#12343b;--teal:#0f6e6e;--mint:#e8f4f1;--coral:#d9480f;--sun:#ffc857}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--mint)}
-header{background:var(--ink);color:#fff;text-align:center;padding:44px 18px 76px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
-h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 8px}
-header p{margin:0;color:#cfe8e3}
-.brand{color:var(--sun);font-weight:800;margin-bottom:12px}
-main{max-width:760px;margin:-44px auto 0;padding:0 14px}
-.bar{position:sticky;top:0;background:#cfe3df;height:10px;border-radius:9px;z-index:2}
-.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:9px;transition:width .3s}
-fieldset,#result,.info{border:0;margin:18px 0;padding:22px;background:#fff;border-radius:18px;box-shadow:0 6px 24px #12343b14;min-width:0}
-legend{float:left;width:100%;font:700 1.25rem Fraunces,Georgia,serif;margin-bottom:14px}
-.opts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-label{display:flex;gap:10px;align-items:center;padding:14px;border:2px solid #d5e6e2;border-radius:12px;cursor:pointer;font-weight:600}
-label:has(:checked){border-color:var(--teal);background:var(--mint)}
-input{accent-color:var(--teal);width:19px;height:19px;flex:none}
-button{width:100%;padding:17px;border:0;border-radius:40px;background:var(--coral);color:#fff;font:800 1.1rem "Nunito Sans",sans-serif;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-textarea{clear:both;width:100%;padding:12px;font:inherit;border:2px solid #d5e6e2;border-radius:12px}
+:root{--ink:#26302a;--green:#2f6b43;--deep:#1f4a2f;--soft:#e2ecd9;--cream:#f6f3ee;--sun:#ffb545}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:17px/1.6 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,legend{font-family:Quicksand,Montserrat,sans-serif;line-height:1.25}
+header{max-width:960px;margin:auto;padding:16px}
+.brand{font:700 1.5rem Quicksand,sans-serif;color:var(--green);margin-bottom:14px}
+.hero{background:var(--deep);color:#fff;border-radius:28px;padding:40px 22px;text-align:center}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 8px}.hero p{margin:0;color:#d7e8d8}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--soft);color:var(--deep);border-radius:30px;padding:5px 14px;font-size:.85rem;font-weight:600}
+main{max-width:960px;margin:auto;padding:0 16px}
+.bar{height:12px;background:var(--soft);border-radius:9px;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .3s}
+#count{text-align:right;font-size:.85rem;margin:4px 0}
+#quiz,#result,.info{background:var(--cream);border-radius:32px;padding:30px 18px;margin:12px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0;text-align:center}
+legend{width:100%;text-align:center;font-size:clamp(1.4rem,4vw,2rem);font-weight:700;margin-bottom:22px;padding:0}
+.opts{display:grid;gap:12px;max-width:460px;margin:auto}
+label{position:relative;display:block;padding:14px;border:2px solid var(--green);border-radius:40px;background:#fff;color:var(--green);font-weight:700;cursor:pointer;transition:.2s}
+label:hover{background:var(--soft)}
+label:has(:checked){background:var(--green);color:#fff}
+input[type=radio]{position:absolute;opacity:0}
+label:has(:focus-visible),button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pets{grid-template-columns:1fr 1fr}
+.pets label{border-radius:26px;padding:18px 8px}
+.pic{display:grid;place-items:center;width:110px;height:110px;margin:0 auto 10px;border-radius:50%;background:var(--soft);font-size:56px;overflow:hidden;position:relative}
+.pic img{position:absolute;width:100%;height:100%;object-fit:cover}
+textarea{width:100%;max-width:560px;padding:14px;font:inherit;border:2px solid #cfdcc6;border-radius:18px}
+.nav{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+button{border:0;border-radius:40px;padding:14px 34px;background:var(--green);color:#fff;font:700 1rem Montserrat,sans-serif;cursor:pointer}
+button:disabled{background:#c3cbc0;cursor:default}
+#back{background:transparent;color:var(--ink)}
+#result h3{background:var(--soft);border-radius:12px;padding:8px 14px}
 #aitext{white-space:pre-wrap}
-#result{border-top:6px solid var(--teal)}
-.warn{background:#fff4d6;padding:12px 16px;border-radius:10px}
-.ad{display:flex;justify-content:center;flex-wrap:wrap;margin:20px 0;max-width:100%;overflow:hidden}
-.ad:empty::before{content:"Advertisement space";display:block;width:100%;padding:30px;text-align:center;border:2px dashed #9bbfb8;border-radius:12px;color:#557a76;font-size:.85rem}
-footer{text-align:center;padding:24px 16px;font-size:.9rem;max-width:760px;margin:auto}
+.warn{background:#fff0d1;padding:14px 16px;border-radius:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.info h2{grid-column:1/-1;margin:0;text-align:center}
+.info p{margin:0;padding:18px;border-radius:20px;background:#fde4d8}
+.info p:nth-of-type(2){background:#eae3f8}.info p:nth-of-type(3){background:#dcf0f3}
+.ad{display:flex;justify-content:center;flex-wrap:wrap;margin:18px 0;max-width:100%;overflow:hidden}
+.ad:empty::before{content:"Advertisement space";width:100%;padding:24px;text-align:center;border:2px dashed #b9ccb0;border-radius:14px;color:#66805f;font-size:.85rem}
+footer{background:var(--deep);color:#e5efe3;text-align:center;padding:26px 16px;font-size:.9rem}
 </style>
 </head>
 <body>
 <header>
 <div class="brand">🐾 PawPath</div>
-<h1>What does your pet need right now?</h1>
-<p>Answer 6 quick questions for a free dog or cat care guide.</p>
+<div class="hero"><h1>Better care starts with a few questions</h1>
+<p>A free, personalized guide for your dog or cat.</p>
+<div class="chips"><span>Free</span><span>About 2 minutes</span><span>No sign-up</span></div></div>
 </header>
 <main>
 
 <div class="ad"><!-- AD 1 --></div>
 <div class="bar"><i id="prog"></i></div>
+<div id="count"></div>
 <form id="quiz">
 <div id="q1"></div>
-<div class="ad"><!-- AD 2 --></div>
 <div id="q2"></div>
-<div class="ad"><!-- AD 3 --></div>
 <div id="q3"></div>
-<div class="ad"><!-- AD 4 --></div>
 <fieldset><legend>Tell us about your pet’s problem (optional)</legend><textarea name="problem" maxlength="500" rows="4" placeholder="Example: My dog keeps scratching his ears."></textarea></fieldset>
-<button>Show my care guide</button>
+<div class="nav"><button type="button" id="back">← Back</button><button type="button" id="next">Next →</button><button id="send">Show my care guide</button></div>
 </form>
+<div class="ad"><!-- AD 2 --></div>
+<div class="ad"><!-- AD 3 --></div>
+<div class="ad"><!-- AD 4 --></div>
+
 <div class="ad"><!-- AD 5 --></div>
 <section id="result" hidden tabindex="-1"></section>
 <div class="ad"><!-- AD 6 --></div>
@@ -131,6 +149,22 @@ r.innerHTML=`<h2>Your ${p} care guide</h2>
 r.hidden=false;r.focus({preventScroll:true});r.scrollIntoView({behavior:"smooth"});
 askAI(a);
 document.getElementById("again").onclick=()=>{f.reset();r.hidden=true;document.getElementById("prog").style.width="0";scrollTo({top:0,behavior:"smooth"})}});
+let step=0;
+const steps=[...f.querySelectorAll("fieldset")],$=id=>document.getElementById(id);
+steps[0].querySelector(".opts").classList.add("pets");
+steps[0].querySelectorAll("label").forEach((l,i)=>{const i0=l.querySelector("input"),n=i?"cat":"dog";
+l.textContent="";l.append(i0);l.insertAdjacentHTML("beforeend",`<span class="pic">${i?"🐱":"🐶"}<img src="${n}.jpg" alt="" onerror="this.remove()"></span>${i?"Cat":"Dog"}`)});
+const done=()=>!Q[step]||new FormData(f).has(Q[step][0]);
+function show(){steps.forEach((x,i)=>x.hidden=i!==step);const last=step===steps.length-1;
+$("back").hidden=!step;$("next").hidden=last;$("send").hidden=!last;$("next").disabled=!done();
+$("count").textContent=`${step+1} / ${steps.length}`}
+function go(d){step=Math.max(0,Math.min(steps.length-1,step+d));show()}
+$("next").onclick=()=>go(1);$("back").onclick=()=>go(-1);
+f.addEventListener("change",()=>$("next").disabled=!done());
+f.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.type==="radio"){e.preventDefault();if(done())go(1)}});
+f.addEventListener("submit",()=>{f.hidden=true;$("count").textContent=""});
+f.addEventListener("reset",()=>{f.hidden=false;step=0;setTimeout(show)});
+show();
 </script>
 </body>
 </html>

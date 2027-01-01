@@ -47,7 +47,7 @@ button:disabled{background:#c3cbc0;cursor:default}
 .info p{margin:0;padding:18px;border-radius:20px;background:#fde4d8}
 .info p:nth-of-type(2){background:#eae3f8}.info p:nth-of-type(3){background:#dcf0f3}
 .ad{display:flex;justify-content:center;flex-wrap:wrap;margin:18px 0;max-width:100%;overflow:hidden}
-.ad:empty::before{content:"Advertisement space";width:100%;padding:24px;text-align:center;border:2px dashed #b9ccb0;border-radius:14px;color:#66805f;font-size:.85rem}
+.ad:empty{display:none}
 footer{background:var(--deep);color:#e5efe3;text-align:center;padding:26px 16px;font-size:.9rem}
 </style>
 </head>
@@ -71,21 +71,16 @@ footer{background:var(--deep);color:#e5efe3;text-align:center;padding:26px 16px;
 <div class="nav"><button type="button" id="back">← Back</button><button type="button" id="next">Next →</button><button id="send">Show my care guide</button></div>
 </form>
 <div class="ad"><!-- AD 2 --></div>
-<div class="ad"><!-- AD 3 --></div>
-<div class="ad"><!-- AD 4 --></div>
 
-<div class="ad"><!-- AD 5 --></div>
 <section id="result" hidden tabindex="-1"></section>
-<div class="ad"><!-- AD 6 --></div>
 <section class="info">
 <h2>Keep these away from pets</h2>
 <p><b>Dogs:</b> chocolate, grapes, raisins, onions and xylitol (a sweetener).</p>
 <p><b>Cats:</b> onions, garlic and lilies.</p>
 <p>If your pet may have eaten something toxic, call a vet or ASPCA Animal Poison Control at (888) 426-4435 right away. A fee may apply.</p>
 </section>
-<div class="ad"><!-- AD 7 --></div>
+<div class="ad"><!-- AD 3 --></div>
 </main>
-<div class="ad"><!-- AD 8 --></div>
 <footer>
 <p>PawPath gives general information and is not a substitute for advice from a veterinarian.</p>
 <details><summary>Privacy policy</summary><p>Your quiz answers and any description you type are sent to Google’s Gemini AI (through Netlify) to write your advice, and Google may use them to improve its products. Do not enter personal information. This site shows third-party ads; ad partners such as Adsterra may use cookies or collect device and IP information.</p></details>

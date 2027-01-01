@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PawPath: Free Dog and Cat Care Quiz</title>
+<title>Paw Path Guide: Free Dog and Cat Care Quiz</title>
 <meta name="description" content="Answer 6 quick questions and get a free care guide for your dog or cat.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -49,11 +49,29 @@ button:disabled{background:#c3cbc0;cursor:default}
 .ad{display:flex;justify-content:center;flex-wrap:wrap;margin:18px 0;max-width:100%;overflow:hidden}
 .ad:empty{display:none}
 footer{background:var(--deep);color:#e5efe3;text-align:center;padding:26px 16px;font-size:.9rem}
+.side{position:fixed;top:90px;width:160px;height:600px}
+#sideL{left:calc((100vw - 960px)/4 - 80px)}#sideR{right:calc((100vw - 960px)/4 - 80px)}
+.side iframe{border:0;width:160px;height:600px}
+.topbar{background:#17241b;color:#dbe7dc;font-size:.8rem;text-align:center;padding:7px 12px}
+header{max-width:992px}.logo{display:flex;align-items:center}.logo img{max-height:100px;max-width:100%}
+.menu{background:var(--deep);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.menu a{color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:11px 14px;text-transform:uppercase}.menu a:hover{background:var(--green)}
+.mag{max-width:992px;margin:30px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px}
+.tag{border-bottom:3px solid var(--green);margin:0 0 16px;font-size:1rem}.tag span{background:var(--green);color:#fff;padding:5px 12px;display:inline-block;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start}
+article{border:1px solid #e4e0d8;border-radius:16px;overflow:hidden;scroll-margin-top:12px}
+.thumb{height:110px;display:grid;place-items:center;font-size:54px;background:var(--soft)}
+article div+div{padding:14px}article h3{margin:4px 0 8px;font-size:1.05rem}article small{color:var(--green);font-weight:700;text-transform:uppercase}
+summary{cursor:pointer;color:var(--green);font-weight:700}
+aside>div{background:var(--cream);border-radius:16px;padding:16px;margin-bottom:18px}aside a{display:block;color:var(--ink);padding:5px 0}
+@media(max-width:760px){.mag{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="topbar">Free pet care quiz and simple guides for dog and cat owners in the USA</div>
 <header>
-<div class="brand">🐾 PawPath</div>
+<a class="logo" href="#"><img src="logo.png" alt="Paw Path Guide" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span class="brand">🐾 Paw Path Guide</span></a>
+<nav class="menu"><a href="#quiz">Quiz</a><a href="#food">Food</a><a href="#health">Health</a><a href="#training">Training</a><a href="#grooming">Grooming</a><a href="#cats">Cat Care</a><a href="#puppy">Puppies</a></nav>
 <div class="hero"><h1>Better care starts with a few questions</h1>
 <p>A free, personalized guide for your dog or cat.</p>
 <div class="chips"><span>Free</span><span>About 2 minutes</span><span>No sign-up</span></div></div>
@@ -81,8 +99,26 @@ footer{background:var(--deep);color:#e5efe3;text-align:center;padding:26px 16px;
 </section>
 <div class="ad"><!-- AD 3 --></div>
 </main>
+<div class="mag">
+<div><h2 class="tag"><span>Latest guides</span></h2><div class="cards">
+<article id="food"><div class="thumb">🥣</div><div><small>Food</small><h3>How to feed your pet well</h3><p>Pick food labeled complete and balanced for your pet’s life stage.</p><details><summary>Read more</summary><p>Measure each meal using the pack guide, then adjust with your vet. Keep treats under 10% of daily calories. Change foods slowly over about a week.</p></details></div></article>
+<article id="health"><div class="thumb">🩺</div><div><small>Health</small><h3>Signs your pet needs a vet</h3><p>Changes in eating, drinking or energy are worth a call.</p><details><summary>Read more</summary><p>Go right away for trouble breathing, collapse, seizures, repeated vomiting, or a cat straining to pee. Never give human medicine unless a vet tells you to.</p></details></div></article>
+<article id="training"><div class="thumb">🎾</div><div><small>Training</small><h3>Start training the kind way</h3><p>Short, happy sessions work better than long ones.</p><details><summary>Read more</summary><p>Train for 5 to 10 minutes. Reward the behavior you want right away. Use the same words each time, and do not punish mistakes.</p></details></div></article>
+<article id="grooming"><div class="thumb">🛁</div><div><small>Grooming</small><h3>A simple grooming routine</h3><p>A few minutes a week keeps coat, nails and teeth in shape.</p><details><summary>Read more</summary><p>Brush the coat regularly, trim nails before they get long, and brush teeth with pet toothpaste only. Check ears for redness or a bad smell.</p></details></div></article>
+<article id="cats"><div class="thumb">🐱</div><div><small>Cat Care</small><h3>Keeping an indoor cat happy</h3><p>Indoor cats need places to climb, scratch and hunt in play.</p><details><summary>Read more</summary><p>Offer a scratching post, a high resting spot and daily play. Have one litter box per cat plus one extra, and scoop daily.</p></details></div></article>
+<article id="puppy"><div class="thumb">🐶</div><div><small>Puppies</small><h3>Your puppy’s first weeks</h3><p>Set up a calm routine and see a vet early.</p><details><summary>Read more</summary><p>Ask your vet about vaccines and deworming. Feed puppy food in 3 to 4 small meals, go outside often and puppy-proof your home.</p></details></div></article>
+</div></div>
+<aside>
+<div><h2 class="tag"><span>Need help?</span></h2>
+<p><b><a href="tel:211">Dial 2-1-1</a></b>Free referral line. Ask about local pet help; what is available varies by area.</p>
+<p><b><a href="tel:+18884264435">(888) 426-4435</a></b>ASPCA Animal Poison Control, 24/7. A fee may apply.</p>
+<p>These are outside services, not run by Paw Path Guide.</p></div>
+<div><h2 class="tag"><span>Popular</span></h2><a href="#quiz">Take the care quiz</a><a href="#health">When to see a vet</a><a href="#food">Feeding basics</a></div>
+</aside>
+</div>
+
 <footer>
-<p>PawPath gives general information and is not a substitute for advice from a veterinarian.</p>
+<p>Paw Path Guide gives general information and is not a substitute for advice from a veterinarian.</p>
 <details><summary>Privacy policy</summary><p>Your quiz answers and any description you type are sent to Google’s Gemini AI (through Netlify) to write your advice, and Google may use them to improve its products. Do not enter personal information. This site shows third-party ads; ad partners such as Adsterra may use cookies or collect device and IP information.</p></details>
 </footer>
 
@@ -160,6 +196,27 @@ f.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.type==="radio"){e.
 f.addEventListener("submit",()=>{f.hidden=true;$("count").textContent=""});
 f.addEventListener("reset",()=>{f.hidden=false;step=0;setTimeout(show)});
 show();
+</script>
+<div class="side" id="sideL"></div>
+<div class="side" id="sideR"></div>
+
+<!-- LEFT AD: paste your 160x600 code on the empty line -->
+<template id="adL">
+
+</template>
+<!-- RIGHT AD: paste your 160x600 code on the empty line -->
+<template id="adR">
+
+</template>
+<script>
+if(matchMedia("(min-width:1340px) and (min-height:700px)").matches)
+[["adL","sideL"],["adR","sideR"]].forEach(([t,box])=>{
+const code=document.getElementById(t).innerHTML.trim();if(!code)return;
+const i=document.createElement("iframe");i.title="Advertisement";i.scrolling="no";
+i.srcdoc='<body style="margin:0">'+code;document.getElementById(box).append(i)});
+</script>
+<script>
+addEventListener("hashchange",()=>{const d=document.querySelector(location.hash.length>1?location.hash+" details":"x");if(d)d.open=true});
 </script>
 </body>
 </html>
